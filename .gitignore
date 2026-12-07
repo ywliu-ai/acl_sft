@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# 大体积数据集与缓存
+/data/
+/filter/cache/
+/filter/.deps/
+/finetuning/runs/
+/finetuning/cache/
+/finetuning/.cache/
+/finetuning/logs/
+/results/
+/.screenshots/
+
+# 模型权重与训练产物
+sft/models/
+sft/runs/
+sft/logs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.log

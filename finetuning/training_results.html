@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llama-3.2-1B Training Results</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --bg: #f5f7fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1080px; margin: 0 auto; padding: 34px 22px 40px; }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 34px 36px 30px;
+    background:
+      radial-gradient(900px 320px at 88% -20%, rgba(56,189,248,.35), transparent 60%),
+      radial-gradient(700px 280px at 8% 120%, rgba(37,99,235,.45), transparent 60%),
+      linear-gradient(135deg, #0b1220 0%, #16223d 55%, #1e3a8a 100%);
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(15,23,42,.18);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 75%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    position: relative;
+    font-size: 11px;
+    letter-spacing: .18em;
+    font-weight: 700;
+    color: #7dd3fc;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    position: relative;
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    font-weight: 700;
+  }
+  .hero .sub {
+    position: relative;
+    margin: 12px 0 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+  .chips { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chips span {
+    font-size: 12px;
+    color: #e2e8f0;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.08);
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .kpi {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 4px 14px rgba(15,23,42,.04);
+  }
+  .k-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .k-value {
+    margin-top: 8px;
+    font-size: 29px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-value .unit { font-size: 15px; font-weight: 600; color: #94a3b8; margin-left: 2px; }
+  .k-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 24px 18px;
+    margin-top: 20px;
+    box-shadow: 0 8px 26px rgba(15,23,42,.05);
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .card h2 { margin: 0; font-size: 19px; letter-spacing: -.01em; color: var(--navy); }
+  .card p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+  .legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .legend .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+  svg { width: 100%; height: auto; display: block; margin-top: 6px; }
+  .axis { font-size: 11.5px; fill: #94a3b8; font-family: inherit; }
+  .axis-title { font-size: 12px; fill: #64748b; font-family: inherit; }
+  .endlabel { font-size: 13px; font-weight: 700; fill: #1d4ed8; font-family: inherit; }
+  circle { transition: r .12s ease; }
+  circle:hover { r: 5; }
+  .cp-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .cp {
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 600;
+  }
+  footer { margin-top: 22px; font-size: 11.5px; color: #94a3b8; text-align: center; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="eyebrow">SUPERVISED FINE-TUNING</div>
+    <h1>Llama-3.2-1B Training Results</h1>
+    <p class="sub">Full-parameter SFT &middot; 1,000 samples &middot; 10 epochs &middot; batch 16 &middot; bf16</p>
+    <div class="chips">
+      <span>RTX 4090 24 GB</span>
+      <span>630 optimizer steps</span>
+      <span>10 checkpoints</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="k-label">Total steps</div><div class="k-value">630<span class="unit">/630</span></div><div class="k-note">63 steps per epoch</div></div>
+    <div class="kpi"><div class="k-label">Runtime</div><div class="k-value">4m 39s</div><div class="k-note">279.5 seconds</div></div>
+    <div class="kpi"><div class="k-label">Mean train loss</div><div class="k-value">0.817</div><div class="k-note">reported by Trainer</div></div>
+    <div class="kpi"><div class="k-label">Last logged loss</div><div class="k-value">0.129</div><div class="k-note">step 620</div></div>
+    <div class="kpi"><div class="k-label">Token accuracy</div><div class="k-value">97.05<span class="unit">%</span></div><div class="k-note">final epoch</div></div>
+    <div class="kpi"><div class="k-label">Peak GPU memory</div><div class="k-value">9.7<span class="unit">GB</span></div><div class="k-note">batch 16, bf16</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Training loss</h2>
+        <p>Cross-entropy, logged every 20 steps; vertical lines mark epoch boundaries.</p>
+      </div>
+      <div class="legend"><span class="dot"></span> training loss</div>
+    </div>
+    <svg viewBox="0 0 960 430" role="img"
+  aria-label="Training loss curve from 3.84 at step 20 to 0.13 at step 620.">
+  <defs>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+  <g><line x1="64" y1="376.0" x2="930" y2="376.0" stroke="#e8edf5" stroke-width="1"/><text x="52" y="380.0" text-anchor="end" class="axis">0</text><line x1="64" y1="293.1" x2="930" y2="293.1" stroke="#e8edf5" stroke-width="1"/><text x="52" y="297.1" text-anchor="end" class="axis">1</text><line x1="64" y1="210.3" x2="930" y2="210.3" stroke="#e8edf5" stroke-width="1"/><text x="52" y="214.3" text-anchor="end" class="axis">2</text><line x1="64" y1="127.4" x2="930" y2="127.4" stroke="#e8edf5" stroke-width="1"/><text x="52" y="131.4" text-anchor="end" class="axis">3</text><line x1="64" y1="44.6" x2="930" y2="44.6" stroke="#e8edf5" stroke-width="1"/><text x="52" y="48.6" text-anchor="end" class="axis">4</text><line x1="149.2" y1="28" x2="149.2" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="149.2" y="400" text-anchor="middle" class="axis">63</text><line x1="234.5" y1="28" x2="234.5" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="234.5" y="400" text-anchor="middle" class="axis">126</text><line x1="319.7" y1="28" x2="319.7" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="319.7" y="400" text-anchor="middle" class="axis">189</text><line x1="405.0" y1="28" x2="405.0" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="405.0" y="400" text-anchor="middle" class="axis">252</text><line x1="490.2" y1="28" x2="490.2" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="490.2" y="400" text-anchor="middle" class="axis">315</text><line x1="575.5" y1="28" x2="575.5" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="575.5" y="400" text-anchor="middle" class="axis">378</text><line x1="660.7" y1="28" x2="660.7" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="660.7" y="400" text-anchor="middle" class="axis">441</text><line x1="746.0" y1="28" x2="746.0" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="746.0" y="400" text-anchor="middle" class="axis">504</text><line x1="831.2" y1="28" x2="831.2" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="831.2" y="400" text-anchor="middle" class="axis">567</text><line x1="916.5" y1="28" x2="916.5" y2="376" stroke="#f1f5fb" stroke-width="1"/><text x="916.5" y="400" text-anchor="middle" class="axis">630</text></g>
+  <line x1="64" y1="376" x2="930" y2="376" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="64" y1="28" x2="64" y2="376" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M91.1,58.0 L118.1,69.0 L145.2,67.1 L172.2,175.2 L199.3,210.9 L226.4,195.8 L253.4,267.2 L280.5,299.0 L307.6,303.6 L334.6,320.3 L361.7,341.4 L388.8,346.8 L415.8,348.4 L442.9,354.7 L469.9,356.2 L497.0,358.6 L524.1,361.5 L551.1,360.5 L578.2,360.9 L605.2,363.5 L632.3,363.2 L659.4,363.3 L686.4,365.1 L713.5,364.3 L740.6,364.4 L767.6,364.6 L794.7,365.2 L821.8,365.3 L848.8,365.5 L875.9,365.3 L902.9,365.3 L902.9,376 L91.1,376 Z" fill="url(#area)"/>
+  <path d="M91.1,58.0 L118.1,69.0 L145.2,67.1 L172.2,175.2 L199.3,210.9 L226.4,195.8 L253.4,267.2 L280.5,299.0 L307.6,303.6 L334.6,320.3 L361.7,341.4 L388.8,346.8 L415.8,348.4 L442.9,354.7 L469.9,356.2 L497.0,358.6 L524.1,361.5 L551.1,360.5 L578.2,360.9 L605.2,363.5 L632.3,363.2 L659.4,363.3 L686.4,365.1 L713.5,364.3 L740.6,364.4 L767.6,364.6 L794.7,365.2 L821.8,365.3 L848.8,365.5 L875.9,365.3 L902.9,365.3" fill="none" stroke="#2563eb" stroke-width="2.6"
+        stroke-linejoin="round" stroke-linecap="round"/>
+  <g><circle cx="91.1" cy="58.0" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 20: loss 3.8384</title></circle><circle cx="118.1" cy="69.0" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 40: loss 3.7051</title></circle><circle cx="145.2" cy="67.1" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 60: loss 3.7276</title></circle><circle cx="172.2" cy="175.2" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 80: loss 2.4234</title></circle><circle cx="199.3" cy="210.9" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 100: loss 1.9928</title></circle><circle cx="226.4" cy="195.8" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 120: loss 2.1752</title></circle><circle cx="253.4" cy="267.2" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 140: loss 1.3132</title></circle><circle cx="280.5" cy="299.0" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 160: loss 0.9296</title></circle><circle cx="307.6" cy="303.6" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 180: loss 0.8743</title></circle><circle cx="334.6" cy="320.3" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 200: loss 0.6726</title></circle><circle cx="361.7" cy="341.4" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 220: loss 0.4175</title></circle><circle cx="388.8" cy="346.8" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 240: loss 0.3526</title></circle><circle cx="415.8" cy="348.4" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 260: loss 0.3331</title></circle><circle cx="442.9" cy="354.7" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 280: loss 0.2565</title></circle><circle cx="469.9" cy="356.2" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 300: loss 0.2390</title></circle><circle cx="497.0" cy="358.6" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 320: loss 0.2100</title></circle><circle cx="524.1" cy="361.5" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 340: loss 0.1747</title></circle><circle cx="551.1" cy="360.5" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 360: loss 0.1869</title></circle><circle cx="578.2" cy="360.9" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 380: loss 0.1817</title></circle><circle cx="605.2" cy="363.5" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 400: loss 0.1510</title></circle><circle cx="632.3" cy="363.2" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 420: loss 0.1550</title></circle><circle cx="659.4" cy="363.3" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 440: loss 0.1537</title></circle><circle cx="686.4" cy="365.1" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 460: loss 0.1314</title></circle><circle cx="713.5" cy="364.3" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 480: loss 0.1418</title></circle><circle cx="740.6" cy="364.4" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 500: loss 0.1406</title></circle><circle cx="767.6" cy="364.6" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 520: loss 0.1376</title></circle><circle cx="794.7" cy="365.2" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 540: loss 0.1309</title></circle><circle cx="821.8" cy="365.3" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 560: loss 0.1286</title></circle><circle cx="848.8" cy="365.5" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 580: loss 0.1267</title></circle><circle cx="875.9" cy="365.3" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 600: loss 0.1294</title></circle><circle cx="902.9" cy="365.3" r="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>step 620: loss 0.1290</title></circle></g>
+  <circle cx="902.9" cy="365.3" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="890.9" y="353.3" text-anchor="end" class="endlabel">0.129</text>
+  <text x="497.0" y="424" text-anchor="middle" class="axis-title">training step</text>
+  <text x="64" y="18" class="axis-title">loss</text>
+</svg>
+  </section>
+
+  <section class="card">
+    <h2>Saved checkpoints</h2>
+    <p>Ten full-model checkpoints, one per epoch.</p>
+    <div class="cp-wrap"><span class="cp">63</span><span class="cp">126</span><span class="cp">189</span><span class="cp">252</span><span class="cp">315</span><span class="cp">378</span><span class="cp">441</span><span class="cp">504</span><span class="cp">567</span><span class="cp">630</span></div>
+  </section>
+
+  <footer>Run: presupposition.llama3.2-1B.1000.20261130-135559-900549</footer>
+</main>
+</body>
+</html>

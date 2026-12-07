@@ -1,0 +1,30 @@
+[project]
+name = "acl-sft-pipeline"
+version = "0.1.0"
+description = "SFT training and NLI benchmark evaluation"
+requires-python = ">=3.13"
+dependencies = [
+    "accelerate==1.16.0",
+    "bert-score==0.3.13",
+    "datasets==5.2.0",
+    "huggingface-hub==2.5.0",
+    "numpy==2.5.5",
+    "peft==0.22.0",
+    "rouge-score==0.1.2",
+    "torch==2.9.1",
+    "transformers==5.24.1",
+    "trl==1.19.0",
+]
+
+# Dependencies only; the scripts are run directly, not installed as a package.
+[tool.uv]
+package = false
+
+# Match the local environment: CUDA 12.8 torch wheels instead of the CPU build.
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

@@ -1,0 +1,12 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+
+# Virtual environments (sync with `uv sync`, do not commit)
+.venv
+
+# Downloaded models and training artifacts
+models/
+runs/
+logs/
+.cache/
