@@ -1,0 +1,586 @@
+{
+  "version": "1.0",
+  "description": "Candidate conjunction / connective presupposition triggers. prior=1 means the connective is standardly analysed as introducing backgrounded, projective content; 0 means ambiguous or a non-presuppositional control; -1 means the connective is a non-presuppositional control (purpose, condition, etc.). sense_priors overrides prior for ambiguous surface forms.",
+  "triggers": [
+    {
+      "trigger": "although",
+      "group": "concessive",
+      "class": "factive_concessive",
+      "prior": 1,
+      "senses": ["concessive"],
+      "sense_priors": {"concessive": 1},
+      "analysis": "The concessive clause is backgrounded and its content normally survives matrix negation and interrogation.",
+      "example": "Although it rained, the festival was not cancelled."
+    },
+    {
+      "trigger": "though",
+      "group": "concessive",
+      "class": "factive_concessive",
+      "prior": 1,
+      "senses": ["concessive", "sentence_final_adverb"],
+      "sense_priors": {"concessive": 1, "sentence_final_adverb": 0},
+      "analysis": "Concessive though-clauses are factive/backgrounded; sentence-final though is a discourse adverb and is not a clause trigger.",
+      "example": "Though the war ended, the economy did not recover."
+    },
+    {
+      "trigger": "even though",
+      "group": "concessive",
+      "class": "factive_concessive_scalar",
+      "prior": 1,
+      "senses": ["concessive"],
+      "sense_priors": {"concessive": 1},
+      "analysis": "even though presupposes the truth of its clause and adds a scalar 'even' component.",
+      "example": "Even though the evidence was weak, the jury did not acquit him."
+    },
+    {
+      "trigger": "whereas",
+      "group": "contrastive",
+      "class": "contrastive",
+      "prior": 0,
+      "senses": ["contrastive"],
+      "sense_priors": {"contrastive": 0},
+      "analysis": "whereas coordinates two asserted contrasts; it is not a standard factive presupposition trigger.",
+      "example": "John is tall, whereas Mary is short."
+    },
+    {
+      "trigger": "while",
+      "group": "temporal/concessive",
+      "class": "temporal_or_concessive",
+      "prior": 1,
+      "senses": ["temporal", "concessive"],
+      "sense_priors": {"temporal": 1, "concessive": 1},
+      "analysis": "Both the temporal overlap reading and the concessive reading present the while-clause as backgrounded; disambiguation is heuristic.",
+      "example": "While the war continued, the economy collapsed. / While John is rich, he is not happy."
+    },
+    {
+      "trigger": "much as",
+      "group": "concessive",
+      "class": "factive_concessive",
+      "prior": 1,
+      "senses": ["concessive"],
+      "sense_priors": {"concessive": 1},
+      "analysis": "Much as I admire him presents the admiration as conceded background information.",
+      "example": "Much as I admire the author, I cannot recommend the book."
+    },
+    {
+      "trigger": "notwithstanding",
+      "group": "concessive",
+      "class": "factive_concessive",
+      "prior": 1,
+      "senses": ["concessive"],
+      "sense_priors": {"concessive": 1},
+      "analysis": "Concessive notwithstanding introduces a backgrounded proposition; prepositional uses are excluded by clause-likeness.",
+      "example": "Notwithstanding that the odds were against them, they did not give up."
+    },
+    {
+      "trigger": "despite the fact that",
+      "group": "concessive",
+      "class": "factive_concessive",
+      "prior": 1,
+      "senses": ["concessive"],
+      "sense_priors": {"concessive": 1},
+      "analysis": "The factive nominal 'the fact that' makes the complement presupposed.",
+      "example": "Despite the fact that the war had ended, the fighting continued."
+    },
+    {
+      "trigger": "in spite of the fact that",
+      "group": "concessive",
+      "class": "factive_concessive",
+      "prior": 1,
+      "senses": ["concessive"],
+      "sense_priors": {"concessive": 1},
+      "analysis": "The factive nominal 'the fact that' makes the complement presupposed.",
+      "example": "In spite of the fact that she was ill, she attended the meeting."
+    },
+    {
+      "trigger": "even if",
+      "group": "conditional/concessive",
+      "class": "conditional",
+      "prior": 0,
+      "senses": ["conditional"],
+      "sense_priors": {"conditional": 0},
+      "analysis": "even if does not presuppose the truth of its antecedent; 'even' adds a scalar inference, not factivity.",
+      "example": "Even if it rains, the match will be played."
+    },
+    {
+      "trigger": "as though",
+      "group": "comparative",
+      "class": "counterfactual_comparative",
+      "prior": 0,
+      "senses": ["comparative"],
+      "sense_priors": {"comparative": 0},
+      "analysis": "Counterfactual comparison; no factive presupposition of the complement.",
+      "example": "He spoke as though he had been there."
+    },
+    {
+      "trigger": "as if",
+      "group": "comparative",
+      "class": "counterfactual_comparative",
+      "prior": 0,
+      "senses": ["comparative"],
+      "sense_priors": {"comparative": 0},
+      "analysis": "Counterfactual comparison; no factive presupposition of the complement.",
+      "example": "She acted as if nothing had happened."
+    },
+    {
+      "trigger": "because",
+      "group": "causal",
+      "class": "causal_asserted",
+      "prior": 0,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 0},
+      "analysis": "The because-clause is normally part of the asserted causal content; it is a baseline control rather than a factive trigger.",
+      "example": "The match was cancelled because it rained."
+    },
+    {
+      "trigger": "since",
+      "group": "causal/temporal",
+      "class": "factive_causal_or_temporal",
+      "prior": 1,
+      "senses": ["causal", "temporal"],
+      "sense_priors": {"causal": 1, "temporal": 0},
+      "analysis": "Causal since is factive and projects; temporal since is a time adverbial and does not presuppose its clause in the same way.",
+      "example": "Since the war ended, the economy has not recovered. / Since 2010, the company has grown."
+    },
+    {
+      "trigger": "as",
+      "group": "causal/temporal/comparative",
+      "class": "factive_causal_or_temporal_or_comparative",
+      "prior": 1,
+      "senses": ["causal", "temporal", "comparative", "prepositional"],
+      "sense_priors": {"causal": 0, "temporal": 1, "comparative": 0, "prepositional": -1},
+      "analysis": "Temporal as-clauses are backgrounded; causal as is weaker/asserted; comparative and prepositional uses are controls.",
+      "example": "As the sun rose, the fog lifted. / As he was tired, he left early."
+    },
+    {
+      "trigger": "for",
+      "group": "causal",
+      "class": "causal_asserted",
+      "prior": 0,
+      "senses": ["causal", "prepositional"],
+      "sense_priors": {"causal": 0, "prepositional": -1},
+      "analysis": "Coordinating causal for asserts a reason and is a control; prepositional for is excluded.",
+      "example": "John stayed home, for the roads were icy."
+    },
+    {
+      "trigger": "given that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "given that presents its complement as a fact taken for granted.",
+      "example": "Given that the evidence was weak, the jury did not convict."
+    },
+    {
+      "trigger": "seeing that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "seeing that is factive: the complement is treated as known background.",
+      "example": "Seeing that the roads were icy, they stayed home."
+    },
+    {
+      "trigger": "seeing as",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "Colloquial factive causal connective.",
+      "example": "Seeing as you are already here, you might as well stay."
+    },
+    {
+      "trigger": "now that",
+      "group": "causal/temporal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "now that presupposes that the complement has become true.",
+      "example": "Now that the war is over, the refugees have not returned."
+    },
+    {
+      "trigger": "in that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal", "prepositional"],
+      "sense_priors": {"causal": 1, "prepositional": -1},
+      "analysis": "Factive explanatory in that; 'in that case/way/...' is a prepositional phrase and is excluded.",
+      "example": "In that he is a minor, he cannot vote."
+    },
+    {
+      "trigger": "inasmuch as",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "Factive causal connective.",
+      "example": "Inasmuch as the data are incomplete, the conclusion is provisional."
+    },
+    {
+      "trigger": "in as much as",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "Spaced variant of inasmuch as.",
+      "example": "In as much as the data are incomplete, the conclusion is provisional."
+    },
+    {
+      "trigger": "insofar as",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "Factive limiting connective.",
+      "example": "Insofar as the report is accurate, the policy failed."
+    },
+    {
+      "trigger": "in so far as",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "Spaced variant of insofar as.",
+      "example": "In so far as the report is accurate, the policy failed."
+    },
+    {
+      "trigger": "considering that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "considering that treats the complement as a known fact.",
+      "example": "Considering that he was injured, he did not run."
+    },
+    {
+      "trigger": "knowing that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "knowing that is factive: the complement is presupposed knowledge.",
+      "example": "Knowing that the road was closed, they took another route."
+    },
+    {
+      "trigger": "being that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "Colloquial factive causal connective.",
+      "example": "Being that it was late, they went home."
+    },
+    {
+      "trigger": "due to the fact that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "The factive nominal 'the fact that' makes the complement presupposed.",
+      "example": "Due to the fact that the bridge was closed, traffic was diverted."
+    },
+    {
+      "trigger": "owing to the fact that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "The factive nominal 'the fact that' makes the complement presupposed.",
+      "example": "Owing to the fact that the bridge was closed, traffic was diverted."
+    },
+    {
+      "trigger": "in view of the fact that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "The factive nominal 'the fact that' makes the complement presupposed.",
+      "example": "In view of the fact that the evidence was weak, the case was dropped."
+    },
+    {
+      "trigger": "on account of the fact that",
+      "group": "causal",
+      "class": "factive_causal",
+      "prior": 1,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 1},
+      "analysis": "The factive nominal 'the fact that' makes the complement presupposed.",
+      "example": "On account of the fact that the road was flooded, they turned back."
+    },
+    {
+      "trigger": "on the grounds that",
+      "group": "causal",
+      "class": "causal_asserted",
+      "prior": 0,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 0},
+      "analysis": "The grounds are presented as the asserted justification, not as background presupposition.",
+      "example": "The court refused the request on the grounds that it was filed late."
+    },
+    {
+      "trigger": "for the reason that",
+      "group": "causal",
+      "class": "causal_asserted",
+      "prior": 0,
+      "senses": ["causal"],
+      "sense_priors": {"causal": 0},
+      "analysis": "The reason is asserted rather than presupposed; control.",
+      "example": "He was dismissed for the reason that he had missed the deadline."
+    },
+    {
+      "trigger": "after",
+      "group": "temporal",
+      "class": "factive_temporal",
+      "prior": 1,
+      "senses": ["temporal", "prepositional"],
+      "sense_priors": {"temporal": 1, "prepositional": -1},
+      "analysis": "After-clauses normally presuppose that the event occurred; prepositional after + NP is excluded.",
+      "example": "After the war ended, the city was not rebuilt."
+    },
+    {
+      "trigger": "before",
+      "group": "temporal",
+      "class": "temporal_nonfactive_or_ambiguous",
+      "prior": 0,
+      "senses": ["temporal", "prepositional"],
+      "sense_priors": {"temporal": 0, "prepositional": -1},
+      "analysis": "Before-clauses are temporally backgrounded but do not straightforwardly presuppose the complement; classic literature treats them as non-factive or ambiguous.",
+      "example": "Before the war ended, the city was evacuated."
+    },
+    {
+      "trigger": "when",
+      "group": "temporal",
+      "class": "factive_temporal",
+      "prior": 1,
+      "senses": ["temporal", "interrogative", "prepositional"],
+      "sense_priors": {"temporal": 1, "interrogative": 0, "prepositional": -1},
+      "analysis": "Temporal when-clauses normally presuppose that the event happened; interrogative when is a control.",
+      "example": "When the war ended, the city was not rebuilt."
+    },
+    {
+      "trigger": "whenever",
+      "group": "temporal",
+      "class": "generic_temporal",
+      "prior": 0,
+      "senses": ["temporal_generic"],
+      "sense_priors": {"temporal_generic": 0},
+      "analysis": "Generic/habitual whenever does not presuppose a particular event; control.",
+      "example": "Whenever it rains, the basement floods."
+    },
+    {
+      "trigger": "once",
+      "group": "temporal",
+      "class": "factive_temporal",
+      "prior": 1,
+      "senses": ["temporal", "adverbial", "prepositional"],
+      "sense_priors": {"temporal": 1, "adverbial": 0, "prepositional": -1},
+      "analysis": "Clausal once presupposes that the event happened; 'once again', 'at once', 'once a week' are excluded.",
+      "example": "Once the war ended, the city was not rebuilt."
+    },
+    {
+      "trigger": "until",
+      "group": "temporal",
+      "class": "temporal_nonfactive_or_ambiguous",
+      "prior": 0,
+      "senses": ["temporal", "prepositional"],
+      "sense_priors": {"temporal": 0, "prepositional": -1},
+      "analysis": "Until-clauses have complex aspectual presuppositions and are treated as ambiguous controls.",
+      "example": "Until the war ended, the city was occupied."
+    },
+    {
+      "trigger": "as soon as",
+      "group": "temporal",
+      "class": "factive_temporal",
+      "prior": 1,
+      "senses": ["temporal"],
+      "sense_priors": {"temporal": 1},
+      "analysis": "as soon as normally presupposes that the event happened.",
+      "example": "As soon as the war ended, the city was not rebuilt."
+    },
+    {
+      "trigger": "by the time",
+      "group": "temporal",
+      "class": "factive_temporal",
+      "prior": 1,
+      "senses": ["temporal"],
+      "sense_priors": {"temporal": 1},
+      "analysis": "by the time introduces a factive temporal clause.",
+      "example": "By the time the war ended, the city had been destroyed."
+    },
+    {
+      "trigger": "if",
+      "group": "conditional",
+      "class": "conditional",
+      "prior": 0,
+      "senses": ["conditional", "idiomatic_fragment"],
+      "sense_priors": {"conditional": 0, "idiomatic_fragment": -1},
+      "analysis": "if does not presuppose its antecedent; the antecedent is a local context for other triggers. It is a control.",
+      "example": "If it rains, the match will be cancelled."
+    },
+    {
+      "trigger": "unless",
+      "group": "conditional",
+      "class": "conditional",
+      "prior": 0,
+      "senses": ["conditional"],
+      "sense_priors": {"conditional": 0},
+      "analysis": "unless does not presuppose the truth of its clause; control.",
+      "example": "Unless the rain stops, the match will be cancelled."
+    },
+    {
+      "trigger": "provided that",
+      "group": "conditional",
+      "class": "conditional",
+      "prior": -1,
+      "senses": ["conditional"],
+      "sense_priors": {"conditional": -1},
+      "analysis": "provided that states a condition, not a presupposition.",
+      "example": "Provided that the rain stops, the match will be played."
+    },
+    {
+      "trigger": "as long as",
+      "group": "conditional/temporal",
+      "class": "conditional_or_temporal",
+      "prior": 0,
+      "senses": ["conditional", "temporal"],
+      "sense_priors": {"conditional": 0, "temporal": 0},
+      "analysis": "Ambiguous conditional/temporal connective; not a standard factive trigger.",
+      "example": "As long as it rains, the match will be delayed."
+    },
+    {
+      "trigger": "so long as",
+      "group": "conditional/temporal",
+      "class": "conditional_or_temporal",
+      "prior": 0,
+      "senses": ["conditional", "temporal"],
+      "sense_priors": {"conditional": 0, "temporal": 0},
+      "analysis": "Ambiguous conditional/temporal connective; not a standard factive trigger.",
+      "example": "So long as it rains, the match will be delayed."
+    },
+    {
+      "trigger": "on condition that",
+      "group": "conditional",
+      "class": "conditional",
+      "prior": -1,
+      "senses": ["conditional"],
+      "sense_priors": {"conditional": -1},
+      "analysis": "States a condition, not a presupposition.",
+      "example": "He agreed on condition that the meeting be postponed."
+    },
+    {
+      "trigger": "in case",
+      "group": "conditional",
+      "class": "conditional",
+      "prior": -1,
+      "senses": ["conditional"],
+      "sense_priors": {"conditional": -1},
+      "analysis": "in case marks a precautionary condition; not a presupposition trigger.",
+      "example": "Take an umbrella in case it rains."
+    },
+    {
+      "trigger": "lest",
+      "group": "conditional",
+      "class": "conditional",
+      "prior": -1,
+      "senses": ["conditional"],
+      "sense_priors": {"conditional": -1},
+      "analysis": "lest marks a negative purpose/condition; not a presupposition trigger.",
+      "example": "He spoke quietly lest he wake the child."
+    },
+    {
+      "trigger": "so that",
+      "group": "purpose",
+      "class": "purpose",
+      "prior": -1,
+      "senses": ["purpose", "result"],
+      "sense_priors": {"purpose": -1, "result": -1},
+      "analysis": "Purpose/result connective; the clause is asserted, not presupposed.",
+      "example": "She left early so that she could catch the train."
+    },
+    {
+      "trigger": "in order that",
+      "group": "purpose",
+      "class": "purpose",
+      "prior": -1,
+      "senses": ["purpose"],
+      "sense_priors": {"purpose": -1},
+      "analysis": "Purpose connective; the clause is asserted, not presupposed.",
+      "example": "She left early in order that she could catch the train."
+    },
+    {
+      "trigger": "let alone",
+      "group": "scalar",
+      "class": "scalar_presupposition",
+      "prior": 1,
+      "senses": ["scalar"],
+      "sense_priors": {"scalar": 1},
+      "analysis": "let alone conventionally presupposes a scalar contrast and is not simply asserted.",
+      "example": "He could not read the letter, let alone write a reply."
+    },
+    {
+      "trigger": "not to mention",
+      "group": "scalar",
+      "class": "scalar_presupposition",
+      "prior": 1,
+      "senses": ["scalar"],
+      "sense_priors": {"scalar": 1},
+      "analysis": "not to mention presents the added item as backgrounded and presupposed.",
+      "example": "The hotel was expensive, not to mention the food."
+    },
+    {
+      "trigger": "much less",
+      "group": "scalar",
+      "class": "scalar_presupposition",
+      "prior": 1,
+      "senses": ["scalar", "comparative"],
+      "sense_priors": {"scalar": 1, "comparative": 0},
+      "analysis": "Scalar much less is presuppositional; comparative much less + NP is a control.",
+      "example": "He could not read the letter, much less write a reply."
+    },
+    {
+      "trigger": "rather than",
+      "group": "comparative",
+      "class": "contrastive",
+      "prior": 0,
+      "senses": ["contrastive"],
+      "sense_priors": {"contrastive": 0},
+      "analysis": "rather than contrasts alternatives; the alternative is not straightforwardly presupposed.",
+      "example": "They walked rather than taking the bus."
+    },
+    {
+      "trigger": "instead of",
+      "group": "comparative",
+      "class": "contrastive",
+      "prior": 0,
+      "senses": ["contrastive"],
+      "sense_priors": {"contrastive": 0},
+      "analysis": "instead of contrasts alternatives; no standard factive presupposition.",
+      "example": "They walked instead of taking the bus."
+    },
+    {
+      "trigger": "as opposed to",
+      "group": "comparative",
+      "class": "contrastive",
+      "prior": 0,
+      "senses": ["contrastive"],
+      "sense_priors": {"contrastive": 0},
+      "analysis": "Contrastive connective; control.",
+      "example": "They chose tea as opposed to coffee."
+    }
+  ]
+}
