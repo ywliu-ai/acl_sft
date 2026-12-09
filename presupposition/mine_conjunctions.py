@@ -33,6 +33,7 @@ sys.path.insert(0, str(REPO / "filter"))
 from sentence_windows import sentence_spans  # noqa: E402
 
 MAX_SENTENCE_CHARS = 2000
+HARD_WRAP = re.compile(r"(?<!\r)(?<!\n)\r?\n(?!\r?\n)")
 TOKEN = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 FINITE = re.compile(
     r"\b(?:am|is|are|was|were|be|been|being|have|has|had|do|does|did|"
@@ -113,6 +114,15 @@ PROGRESSIVE = re.compile(
 
 def normalize(text: str) -> str:
     return " ".join(text.lower().replace("\u2019", "'").split())
+
+
+def join_hard_wrapped_lines(text: str) -> str:
+    """Turn a single newline into a space, preserving blank-line paragraph breaks.
+
+    The replacement keeps the character length unchanged, so every offset
+    returned by ``sentence_spans`` still points into the original document.
+    """
+    return HARD_WRAP.sub(lambda match: " " * len(match.group(0)), text)
 
 
 def clause_like(text: str) -> bool:
@@ -396,6 +406,7 @@ def sentence_hits(sentence: str, matcher, phrases):
 
 
 def extract_document_hits(text: str, matcher, phrases):
+    text = join_hard_wrapped_lines(text)
     if not matcher.search(text):
         return [], 0
     spans = sentence_spans(text)
@@ -556,6 +567,8 @@ def process_shard(args):
 
 
 def run_self_test(lexicon):
+    assert join_hard_wrapped_lines("a\nb\n\nc") == "a b\n\nc"
+    assert join_hard_wrapped_lines("a\r\nb\r\n\r\nc") == "a  b\r\n\r\nc"
     matcher, phrases = build_matcher(lexicon)
     cases = [
         ("Although it rained, the festival was not cancelled.", "although", "concessive", True, False),
